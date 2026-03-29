@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume & Job Match Agent</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Resume & Job Match Agent</h1>
+            <p>AI-powered resume analysis and optimization</p>
+        </header>
+
+        <main>
+            <!-- Analysis Form -->
+            <section id="analysis-section" class="card">
+                <h2>Analyze Your Resume</h2>
+                <form id="analysis-form">
+                    <div class="form-group">
+                        <label>Resume Input</label>
+                        <div class="input-choice">
+                            <label>
+                                <input type="radio" name="resume-input-type" value="text" checked>
+                                Paste Text
+                            </label>
+                            <label>
+                                <input type="radio" name="resume-input-type" value="file">
+                                Upload File (PDF/DOCX/TXT)
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="resume-text-input" class="form-group">
+                        <textarea id="resume-text" rows="8" placeholder="Paste your resume text here..."></textarea>
+                    </div>
+
+                    <div id="resume-file-input" class="form-group" style="display: none;">
+                        <input type="file" id="resume-file" accept=".pdf,.docx,.txt">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="job-description">Job Description</label>
+                        <textarea id="job-description" rows="8" placeholder="Paste the job description here..." required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="target-seniority">Target Seniority (Optional)</label>
+                            <select id="target-seniority">
+                                <option value="">Select...</option>
+                                <option value="Junior">Junior</option>
+                                <option value="Mid-level">Mid-level</option>
+                                <option value="Senior">Senior</option>
+                                <option value="Lead">Lead</option>
+                                <option value="Principal">Principal</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="target-location">Target Location (Optional)</label>
+                            <input type="text" id="target-location" placeholder="e.g., Remote, New York, etc.">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="analyze-btn">
+                        <span class="btn-text">Analyze Match</span>
+                        <span class="btn-loading" style="display: none;">Analyzing...</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="card" style="display: none;">
+                <h2>Analysis Results</h2>
+                <div id="results-content"></div>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" id="rewrite-btn">Generate Improved Resume</button>
+                    <button class="btn btn-secondary" id="interview-btn">Get Interview Prep</button>
+                    <button class="btn btn-outline" id="new-analysis-btn">New Analysis</button>
+                </div>
+            </section>
+
+            <!-- Rewrite Section -->
+            <section id="rewrite-section" class="card" style="display: none;">
+                <h2>Improved Resume Content</h2>
+                <div id="rewrite-content"></div>
+            </section>
+
+            <!-- Interview Prep Section -->
+            <section id="interview-section" class="card" style="display: none;">
+                <h2>Interview Preparation</h2>
+                <div id="interview-content"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Built with FastAPI, LiteLLM, and AI agents</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
